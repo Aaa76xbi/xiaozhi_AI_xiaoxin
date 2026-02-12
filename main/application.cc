@@ -402,9 +402,15 @@ void Application::Start() {
     auto& mcp_server = McpServer::GetInstance();
     mcp_server.AddCommonTools();
     mcp_server.AddUserOnlyTools();
-    // =========== 【在这里插入这一行】 ===========
+
+    // =========== 【修改开始】 ===========
+    // 1. 注册 HA 控制工具 (你原来已经有的)
     MyHomeDevice::GetInstance().RegisterHomeDeviceTools(); 
-    // ==========================================
+
+    // 2. 启动老人久坐监控 (新增这一行)
+    ESP_LOGI(TAG, "正在启动老人智能监控服务...");
+    MyHomeDevice::GetInstance().StartElderlyMonitor();
+    // =========== 【修改结束】 ===========
 
     if (ota.HasMqttConfig()) {
         protocol_ = std::make_unique<MqttProtocol>();
